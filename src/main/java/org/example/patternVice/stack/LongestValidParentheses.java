@@ -36,6 +36,11 @@ Output: 0
      * 2. if it is "(" push
      * 3. if it is ")" pop and cal max_count = max(max_count, current_pos - stack.peak) else stack is empty push
      * */
+
+    /*
+     * T: O(n)
+     * S: O(n)
+     * */
     private static int longestValidParentheses(String s) {
         Stack<Integer> stack = new Stack<>();
         int maxCount = 0;

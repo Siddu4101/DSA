@@ -43,3 +43,5 @@ STACK
 21,https://leetcode.com/problems/decode-string/description/,Stack,"single stack of strings: on ']' pop till '[' to build segment, pop repeat-count digits, repeat segment k times, push back; if it is any other char just push; at the end pop all the stack and concat and return"
 ,,Stack (optimized),"countStack + strStack + current builder: parse multi-digit k, on '[' push k and previous string, on ']' pop/append repeated current to previous; return the current string "
 22,https://leetcode.com/problems/longest-valid-parentheses/description/,Stack,"push -1 as base index; push '(' indexes; on ')' pop, then either reset base to i if empty or update max length as i - stack.peek()"
+23,https://www.hellointerview.com/learn/code/stack/monotonic-stack,Monotonic stack,"push each index; while a new value is greater pop indexes and replace them with this value; set remaining indexes to -1"
+24,https://leetcode.com/problems/daily-temperatures/,Monotonic stack,"push each index; while the new temperature is warmer pop old indexes and store index distance; set remaining indexes to 0"
