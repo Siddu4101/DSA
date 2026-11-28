@@ -42,3 +42,4 @@ STACK
 ,,Stack (optimized),"push expected closing bracket for each opening; on closing, stack must be non-empty and equal to stack.pop(); end with empty stack"
 21,https://leetcode.com/problems/decode-string/description/,Stack,"single stack of strings: on ']' pop till '[' to build segment, pop repeat-count digits, repeat segment k times, push back; if it is any other char just push; at the end pop all the stack and concat and return"
 ,,Stack (optimized),"countStack + strStack + current builder: parse multi-digit k, on '[' push k and previous string, on ']' pop/append repeated current to previous; return the current string "
+22,https://leetcode.com/problems/longest-valid-parentheses/description/,Stack,"push -1 as base index; push '(' indexes; on ')' pop, then either reset base to i if empty or update max length as i - stack.peek()"

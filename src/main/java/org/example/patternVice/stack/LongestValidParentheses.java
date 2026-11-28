@@ -27,53 +27,33 @@ Output: 0
      * */
 
     public static void main(String[] args) {
-        String s = "()(()";
-        System.out.println("The longest valid paranthesis length is " + longestValidParenthesess(s));
+        String s = "()(())";
         System.out.println("The longest valid paranthesis length is " + longestValidParentheses(s));
     }
 
-    /*Approach 1 failure*/
+    /*Approach 1:
+     * 1. set max_count = 0 and a stack with -1 as a base (for start - 1) pos of the sub str
+     * 2. if it is "(" push
+     * 3. if it is ")" pop and cal max_count = max(max_count, current_pos - stack.peak) else stack is empty push
+     * */
     private static int longestValidParentheses(String s) {
-        int openBraces = 0;
-        int validInOneSection = 0;
-        int longestValidParenthesis = 0;
-
-        for (char ch : s.toCharArray()) {
-            if (openBraces == 0 && ch == ')')
-                continue;
-            else if (ch == '(')
-                openBraces++;
+        Stack<Integer> stack = new Stack<>();
+        int maxCount = 0;
+        stack.push(-1); /*base pos for sub str start pos*/
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == '(')
+                stack.push(i);
             else {
-                openBraces--;
-                validInOneSection += 2;
-                if (openBraces == 0) {
-                    longestValidParenthesis = Math.max(validInOneSection, longestValidParenthesis);
-                    validInOneSection = 0;
+                stack.pop(); /*to get pos - 1 */
+                if (stack.isEmpty()) /*if stack is empty that is a new substr start pos so push it*/
+                    stack.push(i);
+                else {
+                    int newSubStrSize = i - stack.peek(); /*start pos - 1 so popped before*/
+                    maxCount = Math.max(maxCount, newSubStrSize);
                 }
             }
         }
-
-        return longestValidParenthesis;
-    }
-
-
-    /*Approach 2 failure*/
-    public static int longestValidParenthesess(String s) {
-        Stack<Character> stack = new Stack<>();
-        int validParenthesesCount = 0;
-        int maxLenght = 0;
-        for (char ch : s.toCharArray()) { //()(()
-            if (ch == ')' && stack.isEmpty()) {
-                maxLenght = Math.max(validParenthesesCount, maxLenght);
-                validParenthesesCount = 0;
-            } else if (ch == '(') {
-                stack.push(ch);
-            } else {
-                stack.pop();
-                validParenthesesCount += 2;
-            }
-        }
-
-        return (stack.isEmpty()) ? Math.max(validParenthesesCount, maxLenght) : validParenthesesCount;
+        return maxCount;
     }
 }
